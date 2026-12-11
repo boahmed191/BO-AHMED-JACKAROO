@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BO AHMED JACKAROO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151e;color:#fff;font-family:Arial;text-align:center}
+h1{color:#e9c46a;font-size:23px;margin:22px 0 5px}
+p{color:#aaa}
+.board{width:94vw;max-width:430px;aspect-ratio:1;margin:25px auto;background:#164d3c;border:12px solid #a8793b;border-radius:24px;position:relative;box-shadow:0 8px 30px #000}
+.track{position:absolute;inset:17%;border:4px dashed #e6ca88;border-radius:50%}
+.center{position:absolute;top:40%;width:100%;font-size:23px;color:#f6d27e;font-weight:bold}
+.player{position:absolute;padding:9px;border-radius:12px;background:#222}
+.top{top:2%;left:38%}
+.bottom{bottom:2%;left:38%}
+.left{left:2%;top:45%}
+.right{right:2%;top:45%}
+.cards{display:flex;justify-content:center;gap:8px;margin:20px}
+.card{background:white;color:#111;border-radius:9px;padding:18px 12px;font-size:22px;box-shadow:0 3px 8px #000}
+.red{color:#d62828}
+button{background:#d9ad57;border:0;border-radius:12px;padding:15px 30px;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>BO AHMED JACKAROO</h1>
+<p>لعبة جاكارو الإماراتية</p>
+<div class="board">
+<div class="track"></div>
+<div class="center">BO AHMED</div>
+<div class="player top">🔵 لاعب 2</div>
+<div class="player left">🟢 لاعب 3</div>
+<div class="player right">🟡 لاعب 4</div>
+<div class="player bottom">🔴 أنت</div>
+</div>
+<h3>أوراقك</h3>
+<div class="cards" id="cards"></div>
+<button onclick="deal()">توزيع الأوراق 🃏</button>
+<script>
+const values=['A','K','Q','J','10','7','5','4','2'];
+const suits=['♠','♥','♦','♣'];
+function deal(){
+let html='';
+for(let i=0;i<4;i++){
+let v=values[Math.floor(Math.random()*values.length)];
+let s=suits[Math.floor(Math.random()*suits.length)];
+html+=`<div class="card ${s==='♥'||s==='♦'?'red':''}">${v}<br>${s}</div>`;
+}
+document.getElementById('cards').innerHTML=html;
+}
+deal();
+</script>
+</body>
+</html>
